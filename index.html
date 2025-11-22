@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<link rel="icon" type="image/x-icon" href="favicon.png">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kids Game Finder</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #00111a, #000000, #001c2b);
+        background-attachment: fixed;
+        color: white;
+        padding: 20px;
+        margin: 0;
+        min-height: 100vh;
+    }
+    .box {
+        background: #111;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 0 10px #00eaff;
+    }
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    label {
+        display: block;
+        margin-top: 12px;
+        color: #00eaff;
+    }
+    input, select, button {
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 5px;
+        border: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    input, select {
+        background: #222;
+        color: white;
+    }
+    button {
+        background: #00eaff;
+        color: #000;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #00c4e6;
+    }
+    #result {
+        margin-top: 16px;
+        background: #111;
+        padding: 12px;
+        border-radius: 8px;
+        min-height: 50px;
+        box-shadow: inset 0 0 5px #00eaff;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Kids Game Finder</h1>
+
+    <label>Age (saal)</label>
+    <input type="number" id="age" min="3" max="20" value="10">
+
+    <label>Platform</label>
+    <select id="platform">
+        <option value="PC">PC / Desktop</option>
+        <option value="Mobile">Mobile</option>
+        <option value="Tablet">Tablet</option>
+    </select>
+
+    <label>Genre</label>
+    <select id="genre">
+        <option value="Puzzle">Puzzle</option>
+        <option value="Strategy">Strategy</option>
+        <option value="Simulation">Simulation / Creative</option>
+        <option value="Arcade">Arcade</option>
+        <option value="Casual">Casual</option>
+        <option value="Adventure">Adventure</option>
+    </select>
+
+    <!-- NEW: Gender -->
+    <label>Player Type</label>
+    <select id="gender">
+        <option value="Boys">Boys</option>
+        <option value="Girls">Girls</option>
+    </select>
+
+    <button id="getRec">Get Recommendations</button>
+
+    <div id="result">Suggestions yahin dikhenge...</div>
+</div>
+
+<script>
+const gameData = {
+  "PC": {
+    "Puzzle": {
+      "Boys": ["Tetris Classic", "Geometry Dash", "Flow Free", "Sudoku Master"],
+      "Girls": ["Candy Crush PC", "Puzzle Quest", "Flow Free", "Monument Valley"]
+    },
+    "Strategy": {
+      "Boys": ["Age of Empires", "StarCraft II", "Clash Royale PC", "Plants vs Zombies"],
+      "Girls": ["Civilization VI", "Plants vs Zombies", "FarmVille", "Roblox"]
+    },
+    "Simulation": {
+      "Boys": ["Minecraft PC", "RollerCoaster Tycoon", "Cities: Skylines"],
+      "Girls": ["The Sims 4", "Minecraft PC", "Animal Crossing PC"]
+    },
+    "Arcade": {
+      "Boys": ["Pac-Man", "Mario Kart PC", "Cuphead"],
+      "Girls": ["Sonic Dash PC", "Mario Kart PC", "Geometry Dash"]
+    },
+    "Casual": {
+      "Boys": ["Among Us PC", "Roblox", "Stardew Valley"],
+      "Girls": ["Stardew Valley", "Animal Crossing PC", "FarmVille"]
+    },
+    "Adventure": {
+      "Boys": ["Minecraft PC", "Terraria", "Crash Bandicoot"],
+      "Girls": ["Lego Worlds", "Ori and the Blind Forest", "Minecraft PC"]
+    }
+  },
+
+  "Mobile": {
+    "Puzzle": {
+      "Boys": ["Cut the Rope", "2048", "Flow Free"],
+      "Girls": ["Candy Crush", "Brain Test", "Flow Free"]
+    },
+    "Strategy": {
+      "Boys": ["Clash of Clans", "Age of Strategy", "Clash Royale"],
+      "Girls": ["Clash Royale", "Plants vs Zombies", "Kingdom Rush"]
+    },
+    "Simulation": {
+      "Boys": ["Minecraft Mobile", "Pocket Build"],
+      "Girls": ["The Sims Mobile", "Animal Crossing Pocket"]
+    },
+    "Arcade": {
+      "Boys": ["Subway Surfers", "Temple Run", "Geometry Dash Mobile"],
+      "Girls": ["Angry Birds", "Fruit Ninja", "Temple Run"]
+    },
+    "Casual": {
+      "Boys": ["Among Us", "Roblox Mobile"],
+      "Girls": ["My Talking Tom", "Stardew Valley Mobile"]
+    },
+    "Adventure": {
+      "Boys": ["Minecraft Mobile", "Terraria Mobile"],
+      "Girls": ["Lego Legacy", "Crash Bandicoot Mobile"]
+    }
+  },
+
+  "Tablet": {
+    "Puzzle": {
+      "Boys": ["Flow Free", "Sudoku"],
+      "Girls": ["Candy Crush", "Monument Valley"]
+    },
+    "Strategy": {
+      "Boys": ["Clash of Clans", "StarCraft"],
+      "Girls": ["Civilization VI", "Plants vs Zombies"]
+    },
+    "Simulation": {
+      "Boys": ["Minecraft", "Pocket Build"],
+      "Girls": ["The Sims Mobile", "SimCity BuildIt"]
+    },
+    "Arcade": {
+      "Boys": ["Geometry Dash", "Temple Run"],
+      "Girls": ["Angry Birds", "Fruit Ninja"]
+    },
+    "Casual": {
+      "Boys": ["Roblox", "Among Us"],
+      "Girls": ["FarmVille 2", "Stardew Valley"]
+    },
+    "Adventure": {
+      "Boys": ["Minecraft", "Terraria"],
+      "Girls": ["Genshin Impact", "Lego Worlds"]
+    }
+  }
+};
+
+document.getElementById('getRec').addEventListener('click', () => {
+  const age = document.getElementById('age').value;
+  const platform = document.getElementById('platform').value;
+  const genre = document.getElementById('genre').value;
+  const gender = document.getElementById('gender').value;
+  const resultDiv = document.getElementById('result');
+
+  const suggestions = gameData[platform][genre][gender];
+
+  resultDiv.innerHTML = `<strong>Top ${genre} games for a ${gender} (Age ${age}) on ${platform}:</strong><br>` +
+                        suggestions.join("<br>");
+});
+</script>
+
+</body>
+</html>
